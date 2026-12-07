@@ -608,6 +608,10 @@ section {
   border-color: var(--crimson);
   color: var(--cream);
 }
+.size-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
 .size-btn.selected {
   background: var(--crimson);
   border-color: var(--crimson);
@@ -643,6 +647,10 @@ section {
 }
 .add-btn:hover {
   background: var(--bright-red);
+}
+.add-btn:disabled {
+  background: #555;
+  cursor: not-allowed;
 }
 
 /* CART */
