@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#1C0A0E"/>
+  <rect x="40" y="40" width="720" height="920" rx="24" fill="none" stroke="#8B0032" stroke-width="3" stroke-dasharray="18 14"/>
+  <circle cx="400" cy="420" r="92" fill="#8B0032" opacity=".18"/>
+  <path d="M400 310l74 74-74 74-74-74z" fill="#C41E3A"/>
+  <text x="400" y="610" fill="#F5F0EB" font-family="Arial, sans-serif" font-size="54" font-weight="700" text-anchor="middle">صورة إضافية</text>
+  <text x="400" y="675" fill="#A18C96" font-family="Arial, sans-serif" font-size="28" text-anchor="middle">استبدل هذا الملف بصورة المنتج</text>
+</svg>

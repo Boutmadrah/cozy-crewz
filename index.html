@@ -10,6 +10,13 @@
 </head>
 <body>
 
+<!-- PAGE LOADER -->
+<div class="page-loader" id="pageLoader" aria-label="جارٍ تحميل الصفحة">
+  <div class="page-loader-logo">CUZY <span>CREWZ</span></div>
+  <div class="page-loader-ring" aria-hidden="true"></div>
+  <div class="page-loader-text">جاري التحميل...</div>
+</div>
+
 <!-- CART OVERLAY -->
 <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
 
@@ -107,6 +114,35 @@
   </div>
 </div>
 
+<!-- PRODUCT DETAILS -->
+<div class="product-modal-overlay" id="productModal" aria-hidden="true">
+  <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="productModalName">
+    <button class="product-modal-close" type="button" onclick="closeProductModal()" aria-label="إغلاق">✕</button>
+    <div class="product-modal-content">
+      <div class="product-gallery">
+        <div class="product-main-image lazy-image-shell" id="productMainShell">
+          <div class="image-loader" aria-hidden="true"><span></span></div>
+          <img id="productMainImage" src="" alt="" loading="lazy" decoding="async">
+          <video id="productMainVideo" controls playsinline preload="metadata" hidden></video>
+        </div>
+        <div class="product-thumbnails" id="productThumbnails"></div>
+      </div>
+      <div class="product-details">
+        <span class="section-label" id="productModalType"></span>
+        <h2 class="product-modal-name" id="productModalName"></h2>
+        <div class="product-modal-price" id="productModalPrice"></div>
+        <p class="product-description" id="productModalDescription"></p>
+        <div class="details-divider"></div>
+        <div class="detail-label">اختر المقاس</div>
+        <div class="size-row product-modal-sizes" id="productModalSizes"></div>
+        <div class="detail-label">اللون</div>
+        <div class="colors-row" id="productModalColors"></div>
+        <button class="product-modal-add" id="productModalAdd" type="button">أضف للسلة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">CUZY <span>CREWZ</span></a>
@@ -140,6 +176,7 @@
 <section class="hero">
   <div class="hero-bg">
     <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+      <source src="Streetwear_brand_website_video_b…_e2514e68.mp4" type="video/mp4">
       <source src="CUZY CRUWZ Streetwear Hero Loop.mp4" type="video/mp4">
     </video>
   </div>
@@ -190,19 +227,19 @@
     </div>
     <div class="cats-grid">
       <div class="cat-card" onclick="filterProducts('HOODIES')">
-        <div class="cat-visual cat-tshirt"> <img src="h1.jpg" alt="HOODIES spider" width="300" height="200"> </div>
+        <div class="cat-visual cat-tshirt"> <img src="h1.jpg" alt="HOODIES spider" width="300" height="200" loading="lazy" decoding="async"> </div>
         <div class="cat-info"><div class="cat-name">HOODIES Spider</div><div class="cat-count">10 منتج</div></div>
       </div>
       <div class="cat-card" onclick="filterProducts('HOODIES')">
-        <div class="cat-visual cat-tshirt"> <img src="h2.jpg" alt="HOODIES Gojo" width="300" height="200"> </div>
+        <div class="cat-visual cat-tshirt"> <img src="h2.jpg" alt="HOODIES Gojo" width="300" height="200" loading="lazy" decoding="async"> </div>
         <div class="cat-info"><div class="cat-name">HOODIES Gojo</div><div class="cat-count">10 منتجات</div></div>
       </div>
       <div class="cat-card" onclick="filterProducts('Pants')">
-        <div class="cat-visual cat-pants"> <img src="g1.png" alt="Sweatpants" width="300" height="200"> </div>
+        <div class="cat-visual cat-pants"> <img src="g1.png" alt="Sweatpants" width="300" height="200" loading="lazy" decoding="async"> </div>
         <div class="cat-info"><div class="cat-name">wide leg</div><div class="cat-count">8 منتجات</div></div>
       </div>
       <div class="cat-card" onclick="filterProducts('Pants')">
-        <div class="cat-visual cat-pants"> <img src="g2.jpg" alt="Sweatpants" width="300" height="200"> </div>
+        <div class="cat-visual cat-pants"> <img src="g2.jpg" alt="Sweatpants" width="300" height="200" loading="lazy" decoding="async"> </div>
         <div class="cat-info"><div class="cat-name">wide leg</div><div class="cat-count">8 منتجات</div></div>
       </div>
     </div>
