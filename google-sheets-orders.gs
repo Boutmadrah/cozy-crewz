@@ -1,4 +1,4 @@
-const SPREADSHEET_ID = 'PASTE_YOUR_GOOGLE_SHEET_ID_HERE';
+const SPREADSHEET_ID = '1loHE5eZifS4iMNjqHdYIlUulmMcEn7LSBLUl2_u1z_A';
 const ORDERS_SHEET_NAME = 'Orders';
 
 function doPost(event) {

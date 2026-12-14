@@ -2,7 +2,7 @@ if (window.emailjs) {
   emailjs.init('kJWiZCSiI3wWZxQdF');
 }
 
-const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw4slHDNLZlcxdes5BAAlHBTnzd3Z3c__sfZumTereo8B2EXEidkRQ6QE8MP2cxi-BE0g/exec';
+const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzOtt7_s0Egmmx-Kx2IgbaWW3vwQYTW8qXWbK61wCG88VOGu_7JRvOYB3zalfG7OPPL-A/exec';
 
 const HOODIE_COLORS = [
   { name: 'أسود', value: '#0d0508' },
