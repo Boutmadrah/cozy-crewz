@@ -14,14 +14,20 @@ function doPost(event) {
       if (sheet.getLastRow() === 0) {
         sheet.appendRow([
           'Order ID', 'Date', 'Customer name', 'Phone', 'Governorate',
-          'Address', 'Notes', 'Items', 'Total (EGP)'
+          'Address', 'Notes', 'Items', 'Total (EGP)', 'Shipping (EGP)'
         ]);
+      }
+      const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+      let shippingColumn = headers.indexOf('Shipping (EGP)') + 1;
+      if (shippingColumn === 0) {
+        shippingColumn = headers.length + 1;
+        sheet.getRange(1, shippingColumn).setValue('Shipping (EGP)');
       }
 
       const items = order.items.map(item =>
         `${item.name} | size ${item.size} | qty ${item.quantity} | ${item.price * item.quantity} EGP`
       ).join('\n');
-      sheet.appendRow([
+      const row = [
         safeCell(order.orderId),
         new Date(),
         safeCell(order.customer.name),
@@ -30,8 +36,10 @@ function doPost(event) {
         safeCell(order.customer.address),
         safeCell(order.customer.notes || ''),
         safeCell(items),
-        Number(order.total)
-      ]);
+        Number(order.total),
+      ];
+      row[shippingColumn - 1] = Number(order.shippingFee || 0);
+      sheet.appendRow(row);
     } finally {
       lock.releaseLock();
     }
@@ -63,6 +71,10 @@ function validateOrder(order) {
   }
   if (!Number.isFinite(Number(order.total)) || Number(order.total) < 0) {
     throw new Error('Invalid order total.');
+  }
+  if (order.shippingFee !== undefined &&
+      (!Number.isFinite(Number(order.shippingFee)) || Number(order.shippingFee) < 0)) {
+    throw new Error('Invalid shipping fee.');
   }
 }
 

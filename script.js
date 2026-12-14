@@ -1,6 +1,8 @@
-emailjs.init('kJWiZCSiI3wWZxQdF');
+if (window.emailjs) {
+  emailjs.init('kJWiZCSiI3wWZxQdF');
+}
 
-const GOOGLE_SHEETS_WEB_APP_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw4slHDNLZlcxdes5BAAlHBTnzd3Z3c__sfZumTereo8B2EXEidkRQ6QE8MP2cxi-BE0g/exec';
 
 const HOODIE_COLORS = [
   { name: 'أسود', value: '#0d0508' },
@@ -10,33 +12,25 @@ const HOODIE_COLORS = [
 // media: ['صورة-رئيسية.jpg', 'صورة-اخرى.jpg', 'فيديو.mp4']
 const PRODUCTS = [
 
-  { id:1, name:'spider man', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['h1.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-  { id:2, name:'Gojo saturo', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['h2.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-  { id:3, name:'Toji', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['h3.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-  { id:4, name:'Skona', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['h4.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-  { id:5, name:'Chamber', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['CHAMBER.png'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-  { id:5, name:'Berserk', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'out of stock', media:['Berserk.jpeg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-  { id:5, name:'Eyes Never LIE', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['Eyes Never LIE.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-  { id:5, name:'Flower Ending', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['Flower Ending.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-  { id:5, name:'Ending Night', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['Ending Night.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-  { id:5, name:'Trust your Muse', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['Trust your Muse.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-   { id:13, name:'wide leg White', type:'PANTS · relaxed', cat:'Pants', price:599, badge:'out of stock', media:['g1.png'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:['#fffafc'], sizes:['32','34','36','38'] },
-   { id:13, name:'wide leg dark', type:'PANTS · relaxed', cat:'Pants', price:599, badge:'out of stock', media:['g2.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:['#050505'], sizes:['32','34','36','38'] },
-   { id:10, name:'White TS ', type:'T-SHIRT · COMFORT FIT', cat:'T-Shirts', price:329, badge:'out of stock', media:['1S (4).png'], bg:'linear-gradient(135deg,#1a0a0e,#2d0f15)', colors:['#fff09e'], sizes:['M','L','XL','XXL'] },
-   { id:11, name:'capishow TS ', type:'T-SHIRT · BOX FIT', cat:'T-Shirts', price:399, badge:'out of stock', media:['1S (6).png'], bg:'linear-gradient(135deg,#120608,#1a0a0e)', colors:['#0d0508'], sizes:['M','L','XL','XXL'] },
-   { id:8, name:'Tribal Sweatpants ', type:'SWEATPANTS  · RELAXED FIT', cat:'SWEATPANTS', price:349, badge:'out of stock', media:['1S (5).png'], bg:'linear-gradient(135deg,#0d0508,#250d12)', colors:['#F5F0EB'], sizes:['M','L','XL','XXL'] },
-   { id:6, name:'Red Line Sweatpants ', type:'SWEATPANTS · SOFT FLEECE', cat:'SWEATPANTS', price:449, badge:'out of stock', media:['1S (3).png'], bg:'linear-gradient(135deg,#1a0a0e,#0d0508)', colors:['#0d0508','#8B0032'], sizes:['M','L','XL','XXL'] },
-   { id:7, name:'white Line Sweatpants ', type:'SWEATPANTS · GRAPHIC', cat:'SWEATPANTS', price:699, badge:'out of stock', media:['1S (1).png'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:['#0d0508','#F5F0EB'], sizes:['M','L','XL','XXL'] },
-   { id:5, name:'egypt national teem red ', type:' T-SHIRT· GRAPHIC', cat:'T-Shirts', price:299, badge:'out of stock', media:['red eg.png'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:['#ff0000'], sizes:['M','L','XL','XXL'] },
-   { id:12, name:'egypt national teem dark ', type:'T-SHIRT · GRAPHIC', cat:'T-Shirts', price:299, badge:'out of stock', media:['dark eg.png'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:['#0d0508'], sizes:['M','L','XL','XXL'] },
-   { id:9, name:'Black TS ', type:'T-SHIRT · OVERSIZED', cat:'T-Shirts', price:299, badge:'out of stock', media:['1S (2).png'], bg:'linear-gradient(135deg,#1a0a0e,#2d0f15)', colors:['#0d0508','#F5F0EB','#8B0032'], sizes:['M','L','XL','XXL'] },
-   
+  { id:1, name:'spider man', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['spider man f1.jpg','spider man b1.jpg','spider man f2.jpg','spider man b2.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
+  { id:2, name:'Gojo satoro', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['gojo satoro f1.jpg','gojo satoro b1.jpg','gojo satoro f2.jpg','gojo satoro b2.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
+  { id:3, name:'Toji', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['toji f1.jpg','toji b1.jpg','toji f2.jpg','toji b2.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
+  { id:4, name:'Eyes Never LIE', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['FRONT 1 .jpg','BACK 1.jpg','FRONT 1..jpg','BACK 1..jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
+  { id:5, name:'Flower Ending', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['FRONT 2.jpg','BACK 2.jpg','FRONT 2..jpg','BACK 2..jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
+  { id:6, name:'Ending Night', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['the nigte f1.jpg','the nigte b1.jpg','the nigte f2.jpg','the nigte b2.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
+  { id:7, name:'Trust your Muse', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['give flower f1.jpg','give flower b1.jpg','give flower f2.jpg','give flower b2.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
 ]
 
 let cart = [];
 let selectedSizes = {};
 let selectedColors = {};
 let currentProductIndex = null;
+let activeCoupon = null;
+
+const COUPON_CODES = {
+  CUZY50: 50,
+  CUZY100: 100
+};
 
 function getProductImages(product) {
   return getProductMedia(product).filter(item => item.type === 'image').map(item => item.src);
@@ -66,6 +60,24 @@ function getProductMedia(product) {
       poster: isVideo ? poster : undefined
     };
   });
+}
+
+function getProductMediaForColor(product, colorName) {
+  if (!product || !Array.isArray(product.media) || product.media.length < 4) {
+    return getProductMedia(product);
+  }
+
+  const normalizedColor = String(colorName || '').toLowerCase();
+  const useBurgundy = normalizedColor.includes('برجاندى') || normalizedColor.includes('burgundy');
+  const files = useBurgundy ? product.media.slice(2, 4) : product.media.slice(0, 2);
+
+  return getProductMedia({ ...product, media: files });
+}
+
+function getSelectedProductMedia(productIndex) {
+  const product = PRODUCTS[productIndex];
+  const colorName = selectedColors[productIndex]?.name;
+  return getProductMediaForColor(product, colorName);
 }
 
 function getProductDescription(product) {
@@ -134,6 +146,37 @@ function setupLazyImage(shell) {
   }
 }
 
+function setupProductCardHover(card, product) {
+  if (!card || !product) return;
+  const img = card.querySelector('.product-card-img');
+  const productIndex = Number(card.dataset.productIndex);
+  if (!img) return;
+
+  card.addEventListener('mouseenter', () => {
+    const images = getProductMediaForColor(product, selectedColors[productIndex]?.name);
+    const imageSources = images.filter(item => item.type === 'image').map(item => item.src);
+    const backImage = imageSources[1];
+    if (!backImage) return;
+    img.classList.add('switching');
+    requestAnimationFrame(() => {
+      img.src = backImage;
+      img.classList.remove('switching');
+    });
+  });
+
+  card.addEventListener('mouseleave', () => {
+    const images = getProductMediaForColor(product, selectedColors[productIndex]?.name);
+    const imageSources = images.filter(item => item.type === 'image').map(item => item.src);
+    const frontImage = imageSources[0];
+    if (!frontImage) return;
+    img.classList.add('switching');
+    requestAnimationFrame(() => {
+      img.src = frontImage;
+      img.classList.remove('switching');
+    });
+  });
+}
+
 function renderProducts(filter='الكل') {
   const grid = document.getElementById('productsGrid');
   const filtered = filter === 'الكل' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
@@ -142,7 +185,7 @@ function renderProducts(filter='الكل') {
     const outOfStock = p.badge?.trim().toLowerCase() === 'out of stock';
     const mainImage = getProductImages(p)[0] || '';
     return `
-    <div class="product-card" data-id="${p.id}" onclick="openProductModal(${productIndex}, event)">
+    <div class="product-card" data-id="${p.id}" data-product-index="${productIndex}" onclick="openProductModal(${productIndex}, event)">
       <div class="product-img lazy-image-shell" style="background:${p.bg}">
         ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
         <div class="image-loader" aria-hidden="true"><span></span></div>
@@ -157,6 +200,7 @@ function renderProducts(filter='الكل') {
         <div class="size-row" id="sizes-${productIndex}">
           ${p.sizes.map(s => `<button class="size-btn" ${outOfStock ? 'disabled' : ''} onclick="selectSize(${productIndex},'${s}',this,event)">${s}</button>`).join('')}
         </div>
+        ${p.cat === 'Hoodies' ? `<button type="button" class="size-guide-link" onclick="openSizeGuide(event)">📏 تأكد من المقاسات</button>` : ''}
         <div class="product-footer">
           <div class="product-price">${p.price} <span class="curr">EGP</span></div>
           <button class="add-btn" ${outOfStock ? 'disabled' : ''} onclick="addToCart(${productIndex}, event)">${outOfStock ? 'نفد من المخزون' : '+ أضف للسلة'}</button>
@@ -166,12 +210,21 @@ function renderProducts(filter='الكل') {
   `;
   }).join('');
   grid.querySelectorAll('.lazy-image-shell').forEach(setupLazyImage);
+  grid.querySelectorAll('.product-card').forEach(card => {
+    const productIndex = Number(card.dataset.productIndex);
+    setupProductCardHover(card, PRODUCTS[productIndex]);
+  });
 }
 
 function filterProducts(cat, btn) {
   renderProducts(cat);
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   if (btn) btn.classList.add('active');
+}
+
+function openSizeGuide(event) {
+  if (event) event.stopPropagation();
+  window.open('cuzy_crewz_size_guide.html#hoodie', '_blank', 'noopener');
 }
 
 function openProductModal(productIndex, event) {
@@ -186,7 +239,7 @@ function openProductModal(productIndex, event) {
   document.getElementById('productModalPrice').textContent = `${product.price} EGP`;
   document.getElementById('productModalDescription').textContent = getProductDescription(product);
 
-  const media = getProductMedia(product);
+  const media = getSelectedProductMedia(productIndex);
   const mainShell = document.getElementById('productMainShell');
   const mainImage = document.getElementById('productMainImage');
   const mainVideo = document.getElementById('productMainVideo');
@@ -213,6 +266,7 @@ function openProductModal(productIndex, event) {
     <button type="button" class="size-btn ${selectedSizes[productIndex] === size ? 'selected' : ''}"
       ${outOfStock ? 'disabled' : ''} onclick="selectModalSize(${productIndex}, '${size}', this)">${size}</button>
   `).join('');
+  document.getElementById('productModalSizeGuide').style.display = product.cat === 'Hoodies' ? '' : 'none';
   document.getElementById('productModalColors').innerHTML = renderColorOptions(product, productIndex, true);
 
   const addButton = document.getElementById('productModalAdd');
@@ -229,7 +283,7 @@ function openProductModal(productIndex, event) {
 function setProductMedia(productIndex, mediaIndex, button) {
   const product = PRODUCTS[productIndex];
   if (!product || !button) return;
-  const media = getProductMedia(product);
+  const media = getSelectedProductMedia(productIndex);
   const item = media[mediaIndex];
   if (!item) return;
   const mainShell = document.getElementById('productMainShell');
@@ -276,6 +330,28 @@ function selectProductColor(productIndex, name, value, button, modal, event) {
     container.querySelectorAll('.color-option').forEach(option => option.classList.remove('selected'));
   }
   button.classList.add('selected');
+
+  const card = button.closest('.product-card');
+  if (card) {
+    const cardImage = card.querySelector('.product-card-img');
+    const selectedMedia = getProductMediaForColor(PRODUCTS[productIndex], name)
+      .filter(item => item.type === 'image');
+    if (cardImage && selectedMedia[0]) cardImage.src = selectedMedia[0].src;
+  }
+
+  if (modal) {
+    const media = getProductMediaForColor(PRODUCTS[productIndex], name);
+    const thumbnails = document.getElementById('productThumbnails');
+    thumbnails.innerHTML = media.map((item, mediaIndex) => `
+      <button class="product-thumb ${mediaIndex === 0 ? 'active' : ''}" type="button"
+        onclick="setProductMedia(${productIndex}, ${mediaIndex}, this)" aria-label="${item.type === 'video' ? 'فيديو' : 'صورة'} ${mediaIndex + 1}">
+        ${item.type === 'video'
+          ? `<video src="${item.src}" muted preload="metadata" ${item.poster ? `poster="${item.poster}"` : ''}></video><span class="video-play-icon">▶</span>`
+          : `<img src="${item.src}" alt="${PRODUCTS[productIndex].name} - ${mediaIndex + 1}" loading="lazy" decoding="async">`}
+      </button>
+    `).join('');
+    setProductMedia(productIndex, 0, thumbnails.querySelector('.product-thumb'));
+  }
 }
 
 function addModalProductToCart(productIndex) {
@@ -340,31 +416,205 @@ function addToCart(productIndex, event) {
 }
 
 function updateCartUI() {
-  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const total = getCartTotal();
   const count = cart.reduce((s,i) => s + i.qty, 0);
   document.getElementById('cartCountBadge').textContent = count;
   document.getElementById('cartTotal').textContent = total;
+  updateCouponMessage();
+  updateShippingProgress();
+  updateHoodieProgress();
   const itemsEl = document.getElementById('cartItems');
   if (cart.length === 0) {
     itemsEl.innerHTML = '<div class="cart-empty"><span style="font-size:2.5rem">🛒</span><span>السلة فاضية — ابدأ تتسوق!</span></div>';
     return;
   }
-  itemsEl.innerHTML = cart.map((item,idx) => `
+  itemsEl.innerHTML = cart.map((item,idx) => {
+    const pricing = getCartItemPricing(item, idx);
+    const discountedText = pricing.discountedQty
+      ? `<div class="cart-item-discount">خصم 50% على القطعة الرابعة</div>`
+      : '';
+    const priceText = pricing.discountedQty
+      ? `<del>${item.price * item.qty} EGP</del><span>${pricing.subtotal} EGP</span>`
+      : `<span>${pricing.subtotal} EGP</span>`;
+    return `
     <div class="cart-item">
       <div class="cart-item-icon"><img src="${getProductImages(item)[0] || ''}" alt="${item.name}"></div>
       <div class="cart-item-info">
         <div class="cart-item-name">${item.name}</div>
         <div class="cart-item-meta">المقاس: ${item.size} · اللون: ${item.color?.name || 'غير محدد'}</div>
+        ${discountedText}
         <div class="cart-qty">
           <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
           <span class="qty-num">${item.qty}</span>
           <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
         </div>
-        <div class="cart-item-price">${item.price * item.qty} EGP</div>
+        <div class="cart-item-price">${priceText}</div>
       </div>
       <button class="cart-item-remove" onclick="removeItem(${idx})">🗑</button>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
+}
+
+function getCartItemPricing(item, itemIndex) {
+  let hoodieUnitsBeforeItem = 0;
+  for (let index = 0; index < itemIndex; index++) {
+    if (cart[index].cat === 'Hoodies') hoodieUnitsBeforeItem += cart[index].qty;
+  }
+
+  if (item.cat !== 'Hoodies') {
+    return { subtotal: item.price * item.qty, discountedQty: 0 };
+  }
+
+  const fourthUnitOffset = 4 - hoodieUnitsBeforeItem;
+  const discountedQty = fourthUnitOffset >= 1 && fourthUnitOffset <= item.qty ? 1 : 0;
+  const subtotal = (item.price * item.qty) - (discountedQty * item.price * 0.5);
+  return { subtotal, discountedQty };
+}
+
+function getCartTotal() {
+  const subtotal = cart.reduce((total, item, index) => {
+    return total + getCartItemPricing(item, index).subtotal;
+  }, 0);
+  const couponDiscount = getActiveCouponDiscount(subtotal);
+  return Math.max(subtotal - couponDiscount, 0);
+}
+
+function getShippingFee(governorate) {
+  const quantity = cart.reduce((count, item) => count + item.qty, 0);
+  if (quantity > 2) return 0;
+  return ['القاهرة', 'الجيزة'].includes(governorate) ? 60 : 135;
+}
+
+function updateOrderSummary() {
+  const governorate = document.getElementById('custGov').value;
+  const shippingFee = getShippingFee(governorate);
+  const total = getCartTotal() + shippingFee;
+  const subtotal = cart.reduce((sum, item, index) => sum + getCartItemPricing(item, index).subtotal, 0);
+  const couponDiscount = getActiveCouponDiscount(subtotal);
+  document.getElementById('orderSummaryItems').innerHTML = cart.map((item, index) => {
+    const pricing = getCartItemPricing(item, index);
+    const discountLabel = pricing.discountedQty ? ' — خصم 50% على قطعة واحدة' : '';
+    return `<div class="order-summary-item"><span>${item.name} (${item.size} - ${item.color?.name || 'غير محدد'}) ×${item.qty}${discountLabel}</span><span>${pricing.subtotal} EGP</span></div>`;
+  }).join('') + (couponDiscount ? `<div class="order-summary-item coupon-summary"><span>كود الخصم (${activeCoupon.code})</span><span>-${couponDiscount} EGP</span></div>` : '');
+  document.getElementById('orderSummaryShipping').textContent = governorate
+    ? (shippingFee ? `${shippingFee} EGP` : 'مجاني')
+    : 'اختر المحافظة';
+  document.getElementById('orderSummaryTotal').textContent = governorate ? total + ' EGP' : 'اختر المحافظة';
+}
+
+function getActiveCouponDiscount(subtotal = null) {
+  if (!activeCoupon) return 0;
+  const cartSubtotal = subtotal ?? cart.reduce((total, item, index) => {
+    return total + getCartItemPricing(item, index).subtotal;
+  }, 0);
+  return Math.min(activeCoupon.amount, cartSubtotal);
+}
+
+function applyCoupon() {
+  const input = document.getElementById('couponCode');
+  const message = document.getElementById('couponMessage');
+  if (!input || !message) return;
+
+  const code = input.value.trim().toUpperCase();
+  if (!code) {
+    message.className = 'coupon-message error';
+    message.textContent = 'اكتب كود الخصم أولاً';
+    return;
+  }
+
+  const discount = COUPON_CODES[code];
+  if (!discount) {
+    activeCoupon = null;
+    message.className = 'coupon-message error';
+    message.textContent = 'الكود غير صحيح';
+    updateCartUI();
+    return;
+  }
+
+  activeCoupon = { code, amount: discount };
+  input.value = code;
+  message.className = 'coupon-message success';
+  message.textContent = `تم تطبيق خصم ${discount} جنيه`;
+  updateCartUI();
+}
+
+function removeCoupon() {
+  activeCoupon = null;
+  const input = document.getElementById('couponCode');
+  const message = document.getElementById('couponMessage');
+  if (input) input.value = '';
+  if (message) {
+    message.className = 'coupon-message';
+    message.textContent = '';
+  }
+  updateCartUI();
+}
+
+function updateCouponMessage() {
+  const message = document.getElementById('couponMessage');
+  if (!message) return;
+  if (activeCoupon) {
+    message.className = 'coupon-message success';
+    message.innerHTML = `تم تطبيق خصم ${activeCoupon.amount} جنيه <button type="button" class="coupon-remove" onclick="removeCoupon()">إلغاء</button>`;
+  } else if (!message.textContent.includes('غير صحيح') && !message.textContent.includes('اكتب كود')) {
+    message.className = 'coupon-message';
+    message.textContent = '';
+  }
+}
+
+function updateHoodieProgress() {
+  const hoodieCount = cart
+    .filter(item => item.cat === 'Hoodies')
+    .reduce((sum, item) => sum + item.qty, 0);
+  const target = 4;
+  const remaining = Math.max(target - hoodieCount, 0);
+  const progress = Math.min(hoodieCount / target, 1);
+  const progressElement = document.getElementById('hoodieProgress');
+  const fillElement = document.getElementById('hoodieProgressFill');
+  const textElement = document.getElementById('hoodieProgressText');
+
+  if (!progressElement || !fillElement || !textElement) return;
+
+  fillElement.style.width = `${progress * 100}%`;
+  progressElement.classList.toggle('achieved', remaining === 0);
+
+  if (remaining === 0) {
+    textElement.textContent = '🎉 تمام! القطعة الرابعة عليها خصم 50%';
+  } else if (hoodieCount === 0) {
+    textElement.textContent = 'أضف 4 هوديز للسلة لتطبيق خصم 50% على القطعة الرابعة';
+  } else {
+    textElement.textContent = `أضف ${remaining} ${remaining === 1 ? 'هودي إضافي لتطبيق الخصم على القطعة الرابعة' : 'هوديز إضافيين لتطبيق الخصم على القطعة الرابعة'}`;
+  }
+
+  progressElement.classList.remove('progress-pop');
+  void progressElement.offsetWidth;
+  progressElement.classList.add('progress-pop');
+}
+
+function updateShippingProgress() {
+  const itemCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  const target = 3;
+  const remaining = Math.max(target - itemCount, 0);
+  const progress = Math.min(itemCount / target, 1);
+  const progressElement = document.getElementById('shippingProgress');
+  const fillElement = document.getElementById('shippingProgressFill');
+  const textElement = document.getElementById('shippingProgressText');
+
+  if (!progressElement || !fillElement || !textElement) return;
+
+  fillElement.style.width = `${progress * 100}%`;
+  progressElement.classList.toggle('achieved', remaining === 0);
+
+  if (remaining === 0) {
+    textElement.textContent = '🎉 الشحن مجاني عند طلب أكثر من قطعتين';
+  } else {
+    const neededItems = remaining === 1 ? 'قطعة واحدة' : remaining === 2 ? 'قطعتين' : `${remaining} قطع`;
+    textElement.textContent = `أضف ${neededItems} للحصول على شحن مجاني`;
+  }
+
+  progressElement.classList.remove('progress-pop');
+  void progressElement.offsetWidth;
+  progressElement.classList.add('progress-pop');
 }
 
 function changeQty(idx, delta) {
@@ -380,9 +630,7 @@ function closeCart() { document.getElementById('cartSidebar').classList.remove('
 function openOrderModal() {
   if (cart.length === 0) return;
   closeCart();
-  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
-  document.getElementById('orderSummaryItems').innerHTML = cart.map(i => `<div class="order-summary-item"><span>${i.name} (${i.size} - ${i.color?.name || 'غير محدد'}) ×${i.qty}</span><span>${i.price * i.qty}</span></div>`).join('');
-  document.getElementById('orderSummaryTotal').textContent = total + ' EGP';
+  updateOrderSummary();
   document.getElementById('modalBody').style.display = '';
   document.getElementById('successScreen').classList.remove('show');
   document.getElementById('orderModal').classList.add('open');
@@ -401,14 +649,12 @@ async function submitOrder() {
     return;
   }
 
-  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
-  const deposit = total / 2;
-  const remaining = total - deposit;
-  const itemsText = cart.map(i => `• ${i.name} - مقاس ${i.size} - لون ${i.color?.name || 'غير محدد'} × ${i.qty} = ${i.price * i.qty} EGP`).join('\n');
-  const msg = `🛒 *طلب جديد - Cuzy Crewz*\n\n` + `👤 *الاسم:* ${name}\n📞 *الموبايل:* ${phone}\n🏙️ *المحافظة:* ${gov}\n📍 *العنوان:* ${address}\n\n` + `*المنتجات:*\n${itemsText}\n\n` + `💰 *الإجمالي:* ${total} EGP\n` + `💳 *العربون (50%):* ${deposit} EGP\n` + `💳 *المتبقي قبل الشحن:* ${remaining} EGP\n` + `📸 هنبعتلك صورة للتصميم أثناء الطباعة.\n` + (notes ? `📝 *ملاحظات:* ${notes}` : '');
-  const waUrl = `https://wa.me/201133284656?text=${encodeURIComponent(msg)}`;
-  const whatsappWindow = window.open('about:blank', '_blank');
-  const submitButton = document.querySelector('.whatsapp-btn');
+  const total = getCartTotal();
+  const subtotal = cart.reduce((sum, item, index) => sum + getCartItemPricing(item, index).subtotal, 0);
+  const couponDiscount = getActiveCouponDiscount(subtotal);
+  const shippingFee = getShippingFee(gov);
+  const orderTotal = total + shippingFee;
+  const submitButton = document.querySelector('.submit-order-btn');
   const originalButtonText = submitButton.textContent;
   submitButton.disabled = true;
   submitButton.textContent = '⏳ جاري حفظ الطلب...';
@@ -417,7 +663,12 @@ async function submitOrder() {
     orderId: `CC-${Date.now()}`,
     customer: { name, phone, governorate: gov, address, notes },
     items: cart.map(({ id, name, size, price, qty }) => ({ id, name, size, price, quantity: qty })),
-    total
+    subtotal,
+    coupon: activeCoupon ? activeCoupon.code : '',
+    couponDiscount,
+    shippingFee,
+    paymentMethod: 'الدفع عند الاستلام',
+    total: orderTotal
   };
 
   try {
@@ -430,14 +681,13 @@ async function submitOrder() {
   } catch (error) {
     console.error('Google Sheets order submission failed:', error);
     alert('ماقدرناش نحفظ الطلب في Google Sheets. حاول تاني بعد التأكد من الاتصال.');
-    if (whatsappWindow) whatsappWindow.close();
     return;
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = originalButtonText;
   }
 
-  if (whatsappWindow) whatsappWindow.location.href = waUrl;
+  document.getElementById('successOrderId').textContent = order.orderId;
   document.getElementById('modalBody').style.display = 'none';
   document.getElementById('successScreen').classList.add('show');
   cart = [];
@@ -474,6 +724,11 @@ function subscribeNewsletter() {
   const msg = document.getElementById('newsletterMsg');
   const email = emailInput.value.trim();
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = '#ff6b6b'; msg.textContent = '⚠️ من فضلك ادخل إيميل صحيح.'; return; }
+  if (!window.emailjs) {
+    msg.style.color = '#ff6b6b';
+    msg.textContent = '❌ خدمة الاشتراك غير متاحة حالياً. حاول تاني بعد شوية.';
+    return;
+  }
   btn.disabled = true;
   btn.textContent = '⏳ جاري الإرسال...';
   msg.textContent = '';
@@ -483,31 +738,12 @@ function subscribeNewsletter() {
 }
 
 document.getElementById('designRequestForm').addEventListener('submit', submitDesignRequest);
+document.getElementById('custGov').addEventListener('change', updateOrderSummary);
 
 renderProducts();
 updateCartUI();
 document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth' }); } }); });
 document.getElementById('orderModal').addEventListener('click', function(e) { if (e.target === this) closeOrderModal(); });
-function subscribeNewsletter() {
-    const emailInput = document.getElementById('newsletterEmail');
-    const msgDiv = document.getElementById('newsletterMsg');
-    const email = emailInput.value.trim();
-
-    // التأكد إن الإيميل مش فاضي وبيحتوي على علامة @
-    if (email === "" || !email.includes('@')) {
-        msgDiv.style.color = "#ff4d4d"; // لون أحمر للخطأ
-        msgDiv.innerText = "برجاء إدخال بريد إلكتروني صحيح.";
-        return;
-    }
-
-    // هنا بتظهر رسالة النجاح في الـ div اللي أنت مجهزه تحت الفورم
-    msgDiv.style.color = "#2ecc71"; // لون أخضر للنجاح
-    msgDiv.innerText = "تم الاشتراك بنجاح! تابع إيميلك لتصلك أقوى العروض.";
-    
-    // تفريغ خانة الإيميل بعد الاشتراك
-    emailInput.value = "";
-}
-
 function hidePageLoader() {
   const loader = document.getElementById('pageLoader');
   if (loader) {
@@ -524,6 +760,16 @@ if (document.readyState === 'complete') {
 document.getElementById('productModal').addEventListener('click', function(event) {
   if (event.target === this) closeProductModal();
 });
+
+const couponInput = document.getElementById('couponCode');
+if (couponInput) {
+  couponInput.addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      applyCoupon();
+    }
+  });
+}
 
 document.addEventListener('keydown', function(event) {
   if (event.key === 'Escape' && document.getElementById('productModal').classList.contains('open')) {

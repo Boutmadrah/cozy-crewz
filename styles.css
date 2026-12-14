@@ -172,6 +172,50 @@ nav {
   100% { transform: translateX(-50%); }
 }
 
+.store-promos {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 0.55rem 5vw;
+  background: #f5f0eb;
+  color: #0d0508;
+  direction: rtl;
+  border-bottom: 1px solid rgba(139, 0, 50, 0.18);
+}
+.store-promo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Cairo', 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: right;
+}
+.store-promo-icon {
+  min-width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--crimson);
+  color: #fff;
+  font-family: 'Bebas Neue', 'Cairo', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+}
+.store-promo-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(13, 5, 8, 0.16);
+  flex-shrink: 0;
+}
+
 /* HERO */
 .hero {
   min-height: 100vh;
@@ -431,7 +475,7 @@ section {
   transform: translateY(-4px);
 }
 .cat-visual {
-  height: 200px;
+  aspect-ratio: 9/16;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -522,7 +566,7 @@ section {
 }
 .product-img {
   width: 100%;        /* عرض كامل الـ card */
-  aspect-ratio: 16/9; /* نسبة 1920×1080 */
+  aspect-ratio: 9/16;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -535,6 +579,10 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover; /* تملأ الحاوية بدون تشويه */
+  transition: opacity 0.18s ease;
+}
+.product-card-img.switching {
+  opacity: 0.55;
 }
 .product-img::after {
   content: '';
@@ -648,6 +696,26 @@ section {
   background: var(--crimson);
   border-color: var(--crimson);
   color: var(--cream);
+}
+.size-guide-link {
+  background: transparent;
+  border: 0;
+  color: var(--bright-red);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin: -0.35rem 0 0.9rem;
+  padding: 0.2rem 0;
+  text-decoration: underline;
+}
+.detail-label-with-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.detail-label-with-guide .size-guide-link {
+  margin: 0;
 }
 .product-footer {
   display: flex;
@@ -799,6 +867,29 @@ section {
   font-size: 1.2rem;
   color: var(--cream);
 }
+.cart-item-price {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  direction: rtl;
+}
+.cart-item-price del {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.cart-item-price span {
+  color: #4ade80;
+}
+.cart-item-discount {
+  display: inline-block;
+  margin: 0 0 0.45rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
 .cart-item-remove {
   background: transparent;
   border: none;
@@ -845,6 +936,75 @@ section {
   padding: 1.5rem;
   border-top: 1px solid var(--border);
 }
+.coupon-box {
+  margin: -0.2rem 0 1rem;
+  direction: rtl;
+}
+.coupon-box label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--cream);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.coupon-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.coupon-input {
+  min-width: 0;
+  flex: 1;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card-bg);
+  color: var(--cream);
+  padding: 0 0.75rem;
+  direction: ltr;
+  text-transform: uppercase;
+}
+.coupon-input:focus {
+  outline: none;
+  border-color: var(--bright-red);
+}
+.coupon-btn {
+  height: 40px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--crimson);
+  color: var(--cream);
+  padding: 0 0.85rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.coupon-btn:hover {
+  background: var(--bright-red);
+}
+.coupon-message {
+  min-height: 18px;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.coupon-message.success {
+  color: #4ade80;
+}
+.coupon-message.error {
+  color: #ff6b6b;
+}
+.coupon-remove {
+  margin-right: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.72rem;
+  text-decoration: underline;
+}
+.coupon-summary {
+  color: #4ade80;
+}
 .cart-total-row {
   display: flex;
   justify-content: space-between;
@@ -861,6 +1021,50 @@ section {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 2rem;
   color: var(--cream);
+}
+.hoodie-progress {
+  margin: -0.25rem 0 1.2rem;
+  direction: rtl;
+}
+.hoodie-progress-bar {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(245, 240, 235, 0.12);
+  border: 1px solid var(--border);
+}
+.hoodie-progress-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--crimson), var(--bright-red));
+  transition: width 0.38s cubic-bezier(.4, 0, .2, 1);
+}
+.hoodie-progress-text {
+  min-height: 44px;
+  margin-top: 0.65rem;
+  color: var(--cream);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  text-align: right;
+}
+.hoodie-progress.achieved .hoodie-progress-text {
+  color: #4ade80;
+  font-weight: 700;
+}
+.hoodie-progress.achieved .hoodie-progress-bar span {
+  background: linear-gradient(90deg, #4ade80, #86efac);
+}
+.hoodie-progress.progress-pop {
+  animation: progressPop 0.35s ease;
+}
+@keyframes progressPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.018); }
+  100% { transform: scale(1); }
   letter-spacing: 0.05em;
 }
 .btn-order {
@@ -1040,9 +1244,9 @@ section {
 .form-notes strong {
   color: var(--cream);
 }
-.whatsapp-btn {
+.submit-order-btn {
   width: 100%;
-  background: #25D366;
+  background: var(--crimson);
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -1058,8 +1262,8 @@ section {
   justify-content: center;
   gap: 0.6rem;
 }
-.whatsapp-btn:hover {
-  background: #1ebe5d;
+.submit-order-btn:hover {
+  background: var(--bright-red);
 }
 
 /* SUCCESS */
@@ -1076,10 +1280,28 @@ section {
 }
 .success-icon {
   font-size: 3.5rem;
+  color: #4ade80;
+}
+.success-eyebrow {
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+}
+.success-order-number {
+  direction: rtl;
+  margin: 0;
+  color: var(--cream);
+  font-family: 'Cairo', sans-serif;
+}
+.success-order-number strong {
+  color: var(--bright-red);
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 .success-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 2.2rem;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 900;
   color: var(--cream);
 }
 .success-desc {
@@ -1597,6 +1819,25 @@ footer {
 }
 @media(max-width: 600px) {
   .nav-links { display: none; }
+  .store-promos {
+    min-height: 38px;
+    gap: 0.35rem;
+    padding: 0.35rem 0.45rem;
+  }
+  .store-promo-item {
+    flex: 1;
+    font-size: 0.62rem;
+    line-height: 1.25;
+  }
+  .store-promo-icon {
+    min-width: 21px;
+    width: 21px;
+    height: 21px;
+    font-size: 0.56rem;
+  }
+  .store-promo-divider {
+    height: 28px;
+  }
   .cats-grid { grid-template-columns: 1fr 1fr; }
   .products-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
@@ -1722,7 +1963,7 @@ footer {
   border-right: 1px solid var(--border);
   direction: ltr;
 }
-.product-main-image { width: 100%; aspect-ratio: 4/5; border-radius: 8px; background: var(--card-bg); }
+.product-main-image { width: 100%; aspect-ratio: 9/16; border-radius: 8px; background: var(--card-bg); }
 .product-main-image img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .product-main-image video {
   width: 100%;
@@ -1799,7 +2040,7 @@ footer {
   .product-modal { width: 100%; max-height: 94vh; border-radius: 14px 14px 0 0; }
   .product-modal-content { grid-template-columns: 1fr; }
   .product-gallery { border-right: 0; border-bottom: 1px solid var(--border); }
-  .product-main-image { aspect-ratio: 4/3; }
+  .product-main-image { aspect-ratio: 9/16; }
   .product-details { padding: 1.5rem 1.2rem 2rem; }
   .product-modal-close { top: 8px; left: 8px; }
   .product-thumbnails { grid-template-columns: repeat(5, 58px); overflow-x: auto; }

@@ -34,8 +34,24 @@
   </div>
   <div class="cart-footer">
     <div class="cart-total-row">
-      <span class="cart-total-lbl">الإجمالي</span>
+      <span class="cart-total-lbl">قيمة المنتجات</span>
       <span class="cart-total-val"><span id="cartTotal">0</span> EGP</span>
+    </div>
+  <div class="coupon-box">
+    <label for="couponCode">كود الخصم</label>
+    <div class="coupon-row">
+      <input type="text" id="couponCode" class="coupon-input" placeholder="اكتب كود الخصم" autocomplete="off">
+      <button type="button" class="coupon-btn" id="couponBtn" onclick="applyCoupon()">تطبيق</button>
+    </div>
+    <div class="coupon-message" id="couponMessage" role="status" aria-live="polite"></div>
+  </div>
+    <div class="hoodie-progress shipping-progress" id="shippingProgress" role="status" aria-live="polite">
+      <div class="hoodie-progress-bar"><span id="shippingProgressFill"></span></div>
+      <div class="hoodie-progress-text" id="shippingProgressText"></div>
+    </div>
+    <div class="hoodie-progress" id="hoodieProgress" role="status" aria-live="polite">
+      <div class="hoodie-progress-bar"><span id="hoodieProgressFill"></span></div>
+      <div class="hoodie-progress-text" id="hoodieProgressText"></div>
     </div>
     <button class="btn-order" onclick="openOrderModal()">📦 إتمام الطلب</button>
   </div>
@@ -53,6 +69,10 @@
       <div class="order-summary">
         <div class="order-summary-title">ملخص الطلب</div>
         <div id="orderSummaryItems"></div>
+        <div class="order-summary-item">
+          <span>الشحن</span>
+          <span id="orderSummaryShipping">اختر المحافظة</span>
+        </div>
         <div class="order-summary-item">
           <span>الإجمالي</span>
           <span id="orderSummaryTotal">0 EGP</span>
@@ -93,23 +113,24 @@
       </div>
 
       <div class="form-notes">
-        <strong>📍 الشحن والتوصيل:</strong> التوصيل لكل محافظات مصر خلال 3-5 أيام عمل.<br>
-        <strong>💳 الدفع:</strong> عربون 50% من قيمة الطلب، وهنبعتلك صورة للتصميم أثناء الطباعة. يتم تحويل باقي المبلغ قبل الشحن.<br>
+        <strong>📍 الشحن والتوصيل:</strong> الشحن 60 جنيه للقاهرة والجيزة، و135 جنيه لباقي المحافظات. الشحن مجاني عند طلب أكثر من قطعتين. التوصيل خلال 3-5 أيام عمل.<br>
+        <strong>💳 الدفع:</strong> الدفع عند الاستلام. هنبعتلك صورة للتصميم أثناء الطباعة بعد تأكيد الطلب.<br>
         <strong>📧 التواصل:</strong> هيتوصل معاك فريقنا على رقم موبايلك لتأكيد الطلب.
       </div>
 
-      <button class="whatsapp-btn" onclick="submitOrder()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        أرسل الطلب على واتساب
+      <button class="submit-order-btn" onclick="submitOrder()">
+        📦 تأكيد الطلب
       </button>
     </div>
 
     <!-- SUCCESS -->
     <div class="success-screen" id="successScreen">
       <div class="success-icon">✔</div>
-      <div class="success-title">تم إرسال الطلب!</div>
-      <p class="success-desc">تم تحويلك لواتساب لإتمام الطلب مع فريق Cuzy Crewz. هنتواصل معاك قريبا لتأكيد الأوردر والتوصيل.</p>
-      <button class="btn-primary" onclick="closeOrderModal()" style="margin-top:0.5rem">تمام 👍</button>
+      <div class="success-eyebrow">ORDER RECEIVED</div>
+      <div class="success-title">تم استلام طلبك بنجاح!</div>
+      <p class="success-order-number">رقم الطلب: <strong id="successOrderId"></strong></p>
+      <p class="success-desc">شكراً لطلبك من Cuzy Crewz. هنراجع طلبك ونتواصل معاك على رقم موبايلك لتأكيد التفاصيل والدفع عند الاستلام.</p>
+      <button class="btn-primary" onclick="closeOrderModal()" style="margin-top:0.5rem">متابعة التسوق ←</button>
     </div>
   </div>
 </div>
@@ -133,7 +154,10 @@
         <div class="product-modal-price" id="productModalPrice"></div>
         <p class="product-description" id="productModalDescription"></p>
         <div class="details-divider"></div>
-        <div class="detail-label">اختر المقاس</div>
+        <div class="detail-label detail-label-with-guide">
+          <span>اختر المقاس</span>
+          <button type="button" class="size-guide-link" id="productModalSizeGuide" onclick="openSizeGuide(event)">📏 تأكد من المقاسات</button>
+        </div>
         <div class="size-row product-modal-sizes" id="productModalSizes"></div>
         <div class="detail-label">اللون</div>
         <div class="colors-row" id="productModalColors"></div>
@@ -163,12 +187,24 @@
 <!-- TICKER -->
 <div class="ticker-wrap">
   <div class="ticker">
-    <span>FREE SHIPPING ON ORDERS OVER 500 EGP</span><span>NEW COLLECTION EST. 2026</span>
+    <span>FREE SHIPPING ON ORDERS OF MORE THAN 2 ITEMS</span><span>NEW COLLECTION EST. 2026</span>
     <span>OWN YOUR STYLE</span><span>EMBRACE YOUR COMFORT</span><span>STREETWEAR & COMFORT</span>
-    <span>شحن مجاني على الطلبات فوق 500 جنيه</span>
-    <span>FREE SHIPPING ON ORDERS OVER 500 EGP</span><span>NEW COLLECTION EST. 2026</span>
+    <span>شحن مجاني عند طلب أكثر من قطعتين</span>
+    <span>FREE SHIPPING ON ORDERS OF MORE THAN 2 ITEMS</span><span>NEW COLLECTION EST. 2026</span>
     <span>OWN YOUR STYLE</span><span>EMBRACE YOUR COMFORT</span><span>STREETWEAR & COMFORT</span>
-    <span>شحن مجاني على الطلبات فوق 500 جنيه</span>
+    <span>شحن مجاني عند طلب أكثر من قطعتين</span>
+  </div>
+</div>
+
+<div class="store-promos" aria-label="عروض الموقع">
+  <div class="store-promo-item">
+    <span class="store-promo-icon">%</span>
+    <span>اشتري 4 منتجات واحصل على خصم 50% على القطعة الرابعة</span>
+  </div>
+  <span class="store-promo-divider" aria-hidden="true"></span>
+  <div class="store-promo-item">
+    <span class="store-promo-icon">COD</span>
+    <span>الدفع عند الاستلام متاح</span>
   </div>
 </div>
 
@@ -208,9 +244,9 @@
 <!-- DIVIDER -->
 <div class="divider-ticker">
   <div class="ticker">
-    <span>T-SHIRTS</span><span>HOODIES</span><span>SWEATPANTS</span><span>SETS</span>
+    <span>T-SHIRTS</span><span>HOODIES</span><span>SETS</span>
     <span>OVERSIZED</span><span>COMFORT FIT</span><span>STREETWEAR</span><span>ALL SIZES</span>
-    <span>T-SHIRTS</span><span>HOODIES</span><span>SWEATPANTS</span><span>SETS</span>
+    <span>T-SHIRTS</span><span>HOODIES</span><span>SETS</span>
     <span>OVERSIZED</span><span>COMFORT FIT</span><span>STREETWEAR</span><span>ALL SIZES</span>
   </div>
 </div>
@@ -226,21 +262,13 @@
       <a href="#products" class="btn-ghost" style="font-size:0.78rem;padding:0.6rem 1.4rem;">عرض الكل</a>
     </div>
     <div class="cats-grid">
-      <div class="cat-card" onclick="filterProducts('HOODIES')">
-        <div class="cat-visual cat-tshirt"> <img src="h1.jpg" alt="HOODIES spider" width="300" height="200" loading="lazy" decoding="async"> </div>
+      <div class="cat-card" onclick="filterProducts('Hoodies')">
+        <div class="cat-visual cat-tshirt"> <img src="spider man f1.jpg" alt="HOODIES spider" width="300" height="200" loading="lazy" decoding="async"> </div>
         <div class="cat-info"><div class="cat-name">HOODIES Spider</div><div class="cat-count">10 منتج</div></div>
       </div>
-      <div class="cat-card" onclick="filterProducts('HOODIES')">
-        <div class="cat-visual cat-tshirt"> <img src="h2.jpg" alt="HOODIES Gojo" width="300" height="200" loading="lazy" decoding="async"> </div>
+      <div class="cat-card" onclick="filterProducts('Hoodies')">
+        <div class="cat-visual cat-tshirt"> <img src="gojo satoro f1.jpg" alt="HOODIES Gojo" width="300" height="200" loading="lazy" decoding="async"> </div>
         <div class="cat-info"><div class="cat-name">HOODIES Gojo</div><div class="cat-count">10 منتجات</div></div>
-      </div>
-      <div class="cat-card" onclick="filterProducts('Pants')">
-        <div class="cat-visual cat-pants"> <img src="g1.png" alt="Sweatpants" width="300" height="200" loading="lazy" decoding="async"> </div>
-        <div class="cat-info"><div class="cat-name">wide leg</div><div class="cat-count">8 منتجات</div></div>
-      </div>
-      <div class="cat-card" onclick="filterProducts('Pants')">
-        <div class="cat-visual cat-pants"> <img src="g2.jpg" alt="Sweatpants" width="300" height="200" loading="lazy" decoding="async"> </div>
-        <div class="cat-info"><div class="cat-name">wide leg</div><div class="cat-count">8 منتجات</div></div>
       </div>
     </div>
   </div>
@@ -257,7 +285,6 @@
       <div class="filter-tabs">
         <button class="tab active" onclick="filterProducts('الكل',this)">الكل</button>
         <button class="tab" onclick="filterProducts('T-Shirts',this)">T-Shirts</button>
-       <button class="tab" onclick="filterProducts('Pants',this)">Pants</button>
        <button class="tab" onclick="filterProducts('Hoodies',this)">Hoodies</button>
       </div>
     </div>
@@ -468,7 +495,7 @@
     </div>
     <div class="footer-col">
       <h4>Shop</h4>
-      <ul><li><a href="#products">T-Shirts</a></li><li><a href="#products">Hoodies</a></li><li><a href="#products">Sweatpants</a></li><li><a href="#products">Sets</a></li></ul>
+      <ul><li><a href="#products">T-Shirts</a></li><li><a href="#products">Hoodies</a></li><li><a href="#products">Sets</a></li></ul>
     </div>
     <div class="footer-col">
       <h4>Info</h4>
