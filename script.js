@@ -19,7 +19,8 @@ const PRODUCTS = [
   { id:5, name:'Flower Ending', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['FRONT 2.jpg','BACK 2.jpg','FRONT 2..jpg','BACK 2..jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
   { id:6, name:'Ending Night', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['the nigte f1.jpg','the nigte b1.jpg','the nigte f2.jpg','the nigte b2.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
   { id:7, name:'Trust your Muse', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['give flower f1.jpg','give flower b1.jpg','give flower f2.jpg','give flower b2.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-]
+  { id:8, name:'hodeei box fit ', type:'HOODIES', cat:'Hoodies', price:499, badge:'New Winter', media:['Front Black Soled.jpg','Back Black Soled.jpg','Front Brgande Soled.jpg','Back brgande Soled.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] }
+];
 
 let cart = [];
 let selectedSizes = {};
@@ -662,7 +663,9 @@ async function submitOrder() {
   const order = {
     orderId: `CC-${Date.now()}`,
     customer: { name, phone, governorate: gov, address, notes },
-    items: cart.map(({ id, name, size, price, qty }) => ({ id, name, size, price, quantity: qty })),
+    items: cart.map(({ id, name, size, color, price, qty }) => ({
+      id, name, size, color: color?.name || 'غير محدد', price, quantity: qty
+    })),
     subtotal,
     coupon: activeCoupon ? activeCoupon.code : '',
     couponDiscount,

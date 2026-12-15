@@ -25,7 +25,7 @@ function doPost(event) {
       }
 
       const items = order.items.map(item =>
-        `${item.name} | size ${item.size} | qty ${item.quantity} | ${item.price * item.quantity} EGP`
+        `${item.name} | color ${item.color || 'غير محدد'} | size ${item.size} | qty ${item.quantity} | ${item.price * item.quantity} EGP`
       ).join('\n');
       const row = [
         safeCell(order.orderId),
