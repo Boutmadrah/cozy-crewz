@@ -19,7 +19,9 @@ const PRODUCTS = [
   { id:5, name:'Flower Ending', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['FRONT 2.jpg','BACK 2.jpg','FRONT 2..jpg','BACK 2..jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
   { id:6, name:'Ending Night', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['the nigte f1.jpg','the nigte b1.jpg','the nigte f2.jpg','the nigte b2.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
   { id:7, name:'Trust your Muse', type:'HOODIES · dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['give flower f1.jpg','give flower b1.jpg','give flower f2.jpg','give flower b2.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-  { id:8, name:'hodeei box fit ', type:'HOODIES', cat:'Hoodies', price:499, badge:'New Winter', media:['Front Black Soled.jpg','Back Black Soled.jpg','Front Brgande Soled.jpg','Back brgande Soled.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] }
+  { id:8, name:'hodeei box fit', type:'HOODIES', cat:'Hoodies', price:499, badge:'New Winter', media:['Front Black Soled.jpg','Back Black Soled.jpg','Front Brgande Soled.jpg','Back brgande Soled.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
+  { id:9, name:'2 day and 1 night', type:'HOODIES', cat:'Hoodies', price:499, badge:'New Winter', media:['FRONT 2 DAY AND 1 NIGHT BLACK.jpg','BACK 2 DAY AND 1 NIGHT  BLACK.jpg','FRONT 2 DAY AND 1 NIGHT PERGANDE.jpg','BACK 2 DAY AND 1 NIGHT PERGANDE.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
+  { id:10, name:'The Mentalist', type:'HOODIES', cat:'Hoodies', price:499, badge:'New Winter', media:['Front The mentilst black.jpg','back The mentilst black.jpg','Front The mentilst brgande.jpg','back The mentilst brgande.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] }
 ];
 
 let cart = [];
@@ -483,7 +485,21 @@ function getCartTotal() {
 function getShippingFee(governorate) {
   const quantity = cart.reduce((count, item) => count + item.qty, 0);
   if (quantity > 2) return 0;
-  return ['القاهرة', 'الجيزة'].includes(governorate) ? 60 : 135;
+  if (['القاهرة', 'الجيزة'].includes(governorate)) return 65;
+
+  const upperEgyptGovernorates = [
+    'الفيوم',
+    'بني سويف',
+    'المنيا',
+    'أسيوط',
+    'سوهاج',
+    'قنا',
+    'الأقصر',
+    'أسوان',
+    'الوادي الجديد'
+  ];
+
+  return upperEgyptGovernorates.includes(governorate) ? 85 : 70;
 }
 
 function updateOrderSummary() {
