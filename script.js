@@ -22,7 +22,7 @@ const PRODUCTS = [
   { id:8, name:'hodeei box fit', type:'HOODIES', cat:'Hoodies', price:499, badge:'New Winter', media:['Front Black Soled.jpg','Back Black Soled.jpg','Front Brgande Soled.jpg','Back brgande Soled.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
   { id:9, name:'2 day and 1 night', type:'HOODIES', cat:'Hoodies', price:549, badge:'New Winter', media:['FRONT 2 DAY AND 1 NIGHT BLACK.jpg','BACK 2 DAY AND 1 NIGHT  BLACK.jpg','FRONT 2 DAY AND 1 NIGHT PERGANDE.jpg','BACK 2 DAY AND 1 NIGHT PERGANDE.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
   { id:10, name:'The Mentalist', type:'HOODIES . dtf', cat:'Hoodies', price:549, badge:'New Winter', media:['Front The mentilst black.jpg','back The mentilst black.jpg','Front The mentilst brgande.jpg','back The mentilst brgande.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] },
-  { id:11, name:'Dr Doom', type:'HOODIES', cat:'Hoodies . dtf', price:549, badge:'New Winter', media:['front Dr Doom black.jpg','back Dr Doom black.jpg','Front Dr Doom brgande.jpg','back Dr Doom brgande.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] }
+  { id:11, name:'Dr Doom', type:'HOODIES', cat:'Hoodies . dtf', price:549, badge:'New Winter', media:['front dr doom black.jpg','back dr doom black.jpg','Front dr doom brgande.jpg','back dr doom brgande.jpg'], bg:'linear-gradient(135deg,#250d12,#1a0a0e)', colors:HOODIE_COLORS, sizes:['M','L','XL','XXL'] }
 ];
 
 let cart = [];
