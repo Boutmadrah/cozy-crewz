@@ -30,11 +30,192 @@ let selectedSizes = {};
 let selectedColors = {};
 let currentProductIndex = null;
 let activeCoupon = null;
+let activeCheckoutId = null;
+let activeOrderId = null;
+let checkoutVersion = 0;
+let checkoutSaveTimer = null;
 
 const COUPON_CODES = {
   CUZY50: 50,
   CUZY100: 100
 };
+
+function createTrackingId(prefix) {
+  const token = window.crypto?.randomUUID
+    ? window.crypto.randomUUID()
+    : `${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+  return `${prefix}-${Date.now()}-${token}`;
+}
+
+function getTrackingVisitorId() {
+  let visitorId = sessionStorage.getItem('cuzyVisitorId');
+  if (!visitorId) {
+    visitorId = createTrackingId('visitor');
+    sessionStorage.setItem('cuzyVisitorId', visitorId);
+  }
+  return visitorId;
+}
+
+function sendGoogleSheetsAction(payload, keepalive = false) {
+  if (GOOGLE_SHEETS_WEB_APP_URL === 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+    console.error('Google Sheets tracking is not configured.');
+    return;
+  }
+
+  const options = {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  };
+  if (keepalive) options.keepalive = true;
+
+  fetch(GOOGLE_SHEETS_WEB_APP_URL, options)
+    .catch(error => console.error('Google Sheets tracking request failed:', error));
+}
+
+function getSavedCheckoutStatus(checkoutId) {
+  return new Promise((resolve, reject) => {
+    const callbackName = `__cuzyCheckoutStatus_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const statusScript = document.createElement('script');
+    let completed = false;
+    const cleanup = () => {
+      clearTimeout(timeout);
+      statusScript.remove();
+      delete window[callbackName];
+    };
+    const finish = (error, result) => {
+      if (completed) return;
+      completed = true;
+      cleanup();
+      if (error) reject(error);
+      else resolve(result);
+    };
+    const timeout = setTimeout(() => finish(new Error('Checkout status request timed out.')), 5000);
+
+    window[callbackName] = result => {
+      if (!result || !result.ok) {
+        finish(new Error('Checkout status request was rejected.'));
+        return;
+      }
+      finish(null, result);
+    };
+    statusScript.onerror = () => finish(new Error('Checkout status request failed to load.'));
+    statusScript.onload = () => {
+      if (!completed) finish(new Error('Checkout status callback was not received.'));
+    };
+
+    const statusUrl = new URL(GOOGLE_SHEETS_WEB_APP_URL);
+    statusUrl.searchParams.set('action', 'checkout_status');
+    statusUrl.searchParams.set('checkoutId', checkoutId);
+    statusUrl.searchParams.set('callback', callbackName);
+    statusScript.src = statusUrl.toString();
+    document.head.appendChild(statusScript);
+  });
+}
+
+async function verifySavedOrder(checkoutId) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const result = await getSavedCheckoutStatus(checkoutId);
+      if (result.status === 'submitted') return true;
+    } catch (error) {
+      console.error('Could not verify the order in Google Sheets:', error);
+    }
+    if (attempt < 3) await new Promise(resolve => setTimeout(resolve, 500));
+  }
+  return false;
+}
+
+function getTrackingProducts(items) {
+  return items.map(item => ({
+    id: String(item.id),
+    name: item.name,
+    size: item.size || '',
+    color: item.color?.name || item.color || '',
+    quantity: Number(item.qty || item.quantity || 1),
+    price: Number(item.price)
+  }));
+}
+
+function recordActivityEvent(eventName, items = [], value = 0, checkoutId = activeCheckoutId, details = '', keepalive = false) {
+  sendGoogleSheetsAction({
+    action: 'activity_event',
+    eventId: createTrackingId('event'),
+    eventName,
+    visitorId: getTrackingVisitorId(),
+    checkoutId: checkoutId || '',
+    products: getTrackingProducts(items),
+    value: Number(value) || 0,
+    page: window.location.pathname.slice(0, 300),
+    details
+  }, keepalive);
+}
+
+function saveCheckoutDraft(status = 'in_progress', keepalive = false) {
+  if (!activeCheckoutId || cart.length === 0) return;
+
+  const customer = {
+    name: document.getElementById('custName').value.trim(),
+    phone: document.getElementById('custPhone').value.trim(),
+    governorate: document.getElementById('custGov').value,
+    address: document.getElementById('custAddress').value.trim(),
+    notes: document.getElementById('custNotes').value.trim()
+  };
+  const subtotal = cart.reduce((sum, item, index) => sum + getCartItemPricing(item, index).subtotal, 0);
+  const shippingFee = customer.governorate ? getShippingFee(customer.governorate) : 0;
+
+  checkoutVersion += 1;
+  sendGoogleSheetsAction({
+    action: 'checkout_draft',
+    checkoutId: activeCheckoutId,
+    version: checkoutVersion,
+    status,
+    visitorId: getTrackingVisitorId(),
+    customer,
+    items: getTrackingProducts(cart),
+    subtotal,
+    shippingFee,
+    total: subtotal + shippingFee,
+    lastEvent: status === 'abandoned' ? 'CheckoutAbandoned' : 'CheckoutDetailsUpdated'
+  }, keepalive);
+}
+
+function scheduleCheckoutDraftSave() {
+  if (!activeCheckoutId) return;
+  if (checkoutSaveTimer) clearTimeout(checkoutSaveTimer);
+  checkoutSaveTimer = setTimeout(() => {
+    checkoutSaveTimer = null;
+    saveCheckoutDraft('in_progress');
+    recordActivityEvent('CheckoutDetailsUpdated', cart, getCartTotal());
+  }, 700);
+}
+
+function abandonActiveCheckout() {
+  if (!activeCheckoutId) return;
+  if (checkoutSaveTimer) {
+    clearTimeout(checkoutSaveTimer);
+    checkoutSaveTimer = null;
+  }
+  saveCheckoutDraft('abandoned', true);
+  recordActivityEvent('CheckoutAbandoned', cart, getCartTotal(), activeCheckoutId, '', true);
+}
+
+function trackTikTokEvent(eventName, items, value) {
+  recordActivityEvent(eventName, items, value);
+  if (typeof window.ttq?.track !== 'function') return;
+  window.ttq.track(eventName, {
+    contents: items.map(({ id, name, price, qty }) => ({
+      content_id: String(id),
+      content_type: 'product',
+      content_name: name,
+      quantity: qty,
+      price
+    })),
+    value,
+    currency: 'EGP'
+  });
+}
 
 function getProductImages(product) {
   return getProductMedia(product).filter(item => item.type === 'image').map(item => item.src);
@@ -224,6 +405,7 @@ function filterProducts(cat, btn) {
   renderProducts(cat);
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  recordActivityEvent('CategorySelected', [], 0, null, cat);
 }
 
 function openSizeGuide(event) {
@@ -282,6 +464,7 @@ function openProductModal(productIndex, event) {
   document.getElementById('productModal').setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   history.replaceState(null, '', `#product-${productIndex + 1}`);
+  trackTikTokEvent('ViewContent', [{ ...product, qty: 1 }], product.price);
 }
 
 function setProductMedia(productIndex, mediaIndex, button) {
@@ -319,6 +502,8 @@ function selectModalSize(productIndex, size, button) {
   selectedSizes[productIndex] = size;
   document.querySelectorAll('#productModalSizes .size-btn').forEach(btn => btn.classList.remove('selected'));
   button.classList.add('selected');
+  const product = PRODUCTS[productIndex];
+  if (product) recordActivityEvent('ProductVariantSelected', [{ ...product, size, color: selectedColors[productIndex], qty: 1 }], product.price, null, `size:${size}`);
 }
 
 function selectProductColor(productIndex, name, value, button, modal, event) {
@@ -356,6 +541,15 @@ function selectProductColor(productIndex, name, value, button, modal, event) {
     `).join('');
     setProductMedia(productIndex, 0, thumbnails.querySelector('.product-thumb'));
   }
+  const product = PRODUCTS[productIndex];
+  if (product) {
+    recordActivityEvent('ProductVariantSelected', [{
+      ...product,
+      size: selectedSizes[productIndex] || '',
+      color: selectedColors[productIndex],
+      qty: 1
+    }], product.price, null, `color:${name}`);
+  }
 }
 
 function addModalProductToCart(productIndex) {
@@ -391,6 +585,12 @@ function selectSize(productIndex, size, btn, event) {
   selectedSizes[productIndex] = size;
   document.querySelectorAll(`#sizes-${productIndex} .size-btn`).forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
+  recordActivityEvent('ProductVariantSelected', [{
+    ...product,
+    size,
+    color: selectedColors[productIndex],
+    qty: 1
+  }], product.price, null, `size:${size}`);
 }
 
 function addToCart(productIndex, event) {
@@ -415,6 +615,7 @@ function addToCart(productIndex, event) {
   }
   const existing = cart.find(i => i.productIndex === productIndex && i.size === size && i.color?.name === color.name);
   if (existing) { existing.qty++; } else { cart.push({ ...p, productIndex, size, color, qty:1 }); }
+  trackTikTokEvent('AddToCart', [{ ...p, size, color, qty: 1 }], p.price);
   updateCartUI();
   openCart();
 }
@@ -553,10 +754,12 @@ function applyCoupon() {
   input.value = code;
   message.className = 'coupon-message success';
   message.textContent = `تم تطبيق خصم ${discount} جنيه`;
+  recordActivityEvent('CouponApplied', cart, getCartTotal(), null, code);
   updateCartUI();
 }
 
 function removeCoupon() {
+  const removedCode = activeCoupon?.code;
   activeCoupon = null;
   const input = document.getElementById('couponCode');
   const message = document.getElementById('couponMessage');
@@ -565,6 +768,7 @@ function removeCoupon() {
     message.className = 'coupon-message';
     message.textContent = '';
   }
+  if (removedCode) recordActivityEvent('CouponRemoved', cart, getCartTotal(), null, removedCode);
   updateCartUI();
 }
 
@@ -636,24 +840,45 @@ function updateShippingProgress() {
 }
 
 function changeQty(idx, delta) {
+  const item = cart[idx];
+  if (!item) return;
   cart[idx].qty += delta;
-  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  const removed = cart[idx].qty <= 0;
+  if (removed) cart.splice(idx, 1);
+  const trackedItem = removed ? { ...item, qty: 1 } : item;
+  recordActivityEvent(removed ? 'RemoveFromCart' : 'ChangeQuantity', [trackedItem], trackedItem.price * trackedItem.qty);
   updateCartUI();
 }
-function removeItem(idx) { cart.splice(idx,1); updateCartUI(); }
+function removeItem(idx) {
+  const [item] = cart.splice(idx, 1);
+  if (item) recordActivityEvent('RemoveFromCart', [item], item.price * item.qty);
+  updateCartUI();
+}
 
 function openCart() { document.getElementById('cartSidebar').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); }
 function closeCart() { document.getElementById('cartSidebar').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); }
 
 function openOrderModal() {
   if (cart.length === 0) return;
+  if (!activeCheckoutId) {
+    activeCheckoutId = createTrackingId('checkout');
+    checkoutVersion = 0;
+  }
   closeCart();
   updateOrderSummary();
   document.getElementById('modalBody').style.display = '';
   document.getElementById('successScreen').classList.remove('show');
   document.getElementById('orderModal').classList.add('open');
+  saveCheckoutDraft('in_progress');
+  trackTikTokEvent('InitiateCheckout', cart, getCartTotal());
 }
-function closeOrderModal() { document.getElementById('orderModal').classList.remove('open'); }
+function closeOrderModal() {
+  abandonActiveCheckout();
+  activeCheckoutId = null;
+  activeOrderId = null;
+  checkoutVersion = 0;
+  document.getElementById('orderModal').classList.remove('open');
+}
 
 async function submitOrder() {
   const name = document.getElementById('custName').value.trim();
@@ -661,7 +886,11 @@ async function submitOrder() {
   const gov = document.getElementById('custGov').value;
   const address = document.getElementById('custAddress').value.trim();
   const notes = document.getElementById('custNotes').value.trim();
-  if (!name || !phone || !gov || !address) { alert('من فضلك اكمل جميع البيانات المطلوبة (*)'); return; }
+  if (!name || !phone || !gov || !address) {
+    saveCheckoutDraft('in_progress');
+    alert('من فضلك اكمل جميع البيانات المطلوبة (*)');
+    return;
+  }
   if (GOOGLE_SHEETS_WEB_APP_URL === 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
     alert('قبل استقبال الطلبات، اربط الموقع بـ Google Sheets حسب ملف google-sheets-setup.txt.');
     return;
@@ -672,13 +901,18 @@ async function submitOrder() {
   const couponDiscount = getActiveCouponDiscount(subtotal);
   const shippingFee = getShippingFee(gov);
   const orderTotal = total + shippingFee;
+  if (!activeCheckoutId) activeCheckoutId = createTrackingId('checkout');
+  if (!activeOrderId) activeOrderId = `CC-${Date.now()}`;
   const submitButton = document.querySelector('.submit-order-btn');
   const originalButtonText = submitButton.textContent;
   submitButton.disabled = true;
   submitButton.textContent = '⏳ جاري حفظ الطلب...';
 
   const order = {
-    orderId: `CC-${Date.now()}`,
+    orderId: activeOrderId,
+    checkoutId: activeCheckoutId,
+    checkoutVersion: checkoutVersion + 1,
+    visitorId: getTrackingVisitorId(),
     customer: { name, phone, governorate: gov, address, notes },
     items: cart.map(({ id, name, size, color, price, qty }) => ({
       id, name, size, color: color?.name || 'غير محدد', price, quantity: qty
@@ -691,6 +925,7 @@ async function submitOrder() {
     total: orderTotal
   };
 
+  let orderSaved = false;
   try {
     await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
       method: 'POST',
@@ -698,6 +933,7 @@ async function submitOrder() {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(order)
     });
+    orderSaved = await verifySavedOrder(order.checkoutId);
   } catch (error) {
     console.error('Google Sheets order submission failed:', error);
     alert('ماقدرناش نحفظ الطلب في Google Sheets. حاول تاني بعد التأكد من الاتصال.');
@@ -707,9 +943,19 @@ async function submitOrder() {
     submitButton.textContent = originalButtonText;
   }
 
+  if (!orderSaved) {
+    recordActivityEvent('OrderStatusCheckFailed', cart, orderTotal, order.checkoutId, '', true);
+    alert('مش قادرين نأكد تسجيل الطلب في الشيت دلوقتي. بياناتك والسلة لسه موجودين؛ حاول تاني بعد شوية.');
+    return;
+  }
+
+  trackTikTokEvent('PlaceAnOrder', cart, orderTotal);
   document.getElementById('successOrderId').textContent = order.orderId;
   document.getElementById('modalBody').style.display = 'none';
   document.getElementById('successScreen').classList.add('show');
+  activeCheckoutId = null;
+  activeOrderId = null;
+  checkoutVersion = 0;
   cart = [];
   updateCartUI();
 }
@@ -735,6 +981,7 @@ function submitDesignRequest(event) {
     `📝 تفاصيل المشروع: ${description}`;
 
   const waUrl = `https://wa.me/201133284656?text=${encodeURIComponent(message)}`;
+  recordActivityEvent('DesignRequestSubmitted', [], 0, null, '', true);
   window.open(waUrl, '_blank');
 }
 
@@ -753,17 +1000,30 @@ function subscribeNewsletter() {
   btn.textContent = '⏳ جاري الإرسال...';
   msg.textContent = '';
   emailjs.send('service_60c7jn3', 'template_4cddpqj', { email: email, to_email: 'cuzycrewz@gmail.com', subscriber_email: email, message: 'اشتراك جديد في النيوزليتر من: ' + email, })
-  .then(() => { msg.style.color = '#4ade80'; msg.textContent = '✅ تم الاشتراك بنجاح! هنبعتلك أحدث العروض.'; emailInput.value = ''; btn.textContent = '✓ تم'; btn.style.background = '#4ade80'; btn.style.color = '#0d0508'; })
+  .then(() => { recordActivityEvent('NewsletterSubscribed'); msg.style.color = '#4ade80'; msg.textContent = '✅ تم الاشتراك بنجاح! هنبعتلك أحدث العروض.'; emailInput.value = ''; btn.textContent = '✓ تم'; btn.style.background = '#4ade80'; btn.style.color = '#0d0508'; })
   .catch((err) => { console.error('EmailJS error:', err); msg.style.color = '#ff6b6b'; msg.textContent = '❌ حصل خطأ، حاول تاني بعد شوية.'; btn.disabled = false; btn.textContent = 'اشترك'; });
 }
 
 document.getElementById('designRequestForm').addEventListener('submit', submitDesignRequest);
 document.getElementById('custGov').addEventListener('change', updateOrderSummary);
+document.querySelectorAll('#orderModal .form-input, #custGov').forEach(field => {
+  field.addEventListener('input', scheduleCheckoutDraftSave);
+  field.addEventListener('change', scheduleCheckoutDraftSave);
+});
 
 renderProducts();
 updateCartUI();
+recordActivityEvent('PageView');
 document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth' }); } }); });
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
+  link.addEventListener('click', () => recordActivityEvent('WhatsAppClick', [], 0, null, '', true));
+});
 document.getElementById('orderModal').addEventListener('click', function(e) { if (e.target === this) closeOrderModal(); });
+window.addEventListener('pagehide', () => {
+  if (activeCheckoutId && document.getElementById('orderModal').classList.contains('open')) {
+    abandonActiveCheckout();
+  }
+});
 function hidePageLoader() {
   const loader = document.getElementById('pageLoader');
   if (loader) {

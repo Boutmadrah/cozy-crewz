@@ -1,20 +1,28 @@
-ربط طلبات Cuzy Crewz بـ Google Sheets
+ربط وتتبع موقع Cuzy Crewz مع Google Sheets
 
-1. أنشئ Google Sheet جديدًا، ثم انسخ المعرّف من الرابط:
-   https://docs.google.com/spreadsheets/d/SHEET_ID/edit
-2. افتح https://script.google.com وأنشئ مشروعًا جديدًا.
-3. انسخ محتوى google-sheets-orders.gs إلى ملف Code.gs في المشروع.
-4. استبدل PASTE_YOUR_GOOGLE_SHEET_ID_HERE في Code.gs بمعرّف Google Sheet.
-5. من Deploy اختر New deployment، ثم النوع Web app.
+الإعداد والنشر
+1. افتح مشروع Google Apps Script المرتبط برابط Web app الموجود في script.js.
+2. انسخ محتوى google-sheets-orders.gs كاملًا إلى ملف Code.gs.
+3. تأكد أن SPREADSHEET_ID في Code.gs يخص Google Sheet المطلوب. إذا استخدمت
+   ملفًا آخر، انسخ المعرّف من رابط Google Sheet وضعه مكان القيمة الحالية.
+4. من Deploy اختر Manage deployments، ثم Edit، واختر New version واضغط Deploy.
+   إذا لم يكن هناك نشر سابق، اختر New deployment ثم Web app:
    - Execute as: Me
    - Who has access: Anyone
-   وافق على الصلاحيات المطلوبة ثم اضغط Deploy.
-6. انسخ Web app URL الناتج، واستبدل
-   PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE في script.js به.
-7. ارفع/انشر الملفات المعدلة على موقعك. ستظهر الطلبات في تبويب Orders.
-   يتضمن سجل الطلب قيمة الشحن منفصلة عن الإجمالي النهائي.
-   إذا كان Google Apps Script منشورًا بالفعل، حدّث النشر إلى إصدار جديد بعد تعديل Code.gs
-   حتى يظهر لون كل منتج في تفاصيل الطلب.
+5. حافظ على رابط Web app في GOOGLE_SHEETS_WEB_APP_URL داخل script.js، ثم انشر
+   ملفات الموقع المعدلة.
 
-لا تضع كلمة مرور أو مفتاحًا سريًا في ملفات الموقع. رابط Web app مخصص لاستقبال
-الطلبات فقط؛ اترك صلاحيات Google Sheet نفسها خاصة بك.
+الأوراق التي ينشئها السكربت تلقائيًا
+- Orders: الطلبات التي وصلت للتسجيل، وحالتها received تعني أن الطلب استُلم
+  للتأكيد، وليس أنه دُفع أو تم توصيله. الدفع الحالي عند الاستلام.
+- Checkouts: مسودات صفحة إتمام الطلب وحالتها in_progress أو abandoned أو submitted.
+  تُحفظ البيانات التي يكتبها العميل أثناء إدخالها، وتُحدّث حالة المسودة عند
+  إغلاق نافذة الطلب أو مغادرة الصفحة. عند نجاح إرسال الطلب، تتحول إلى submitted.
+- Activity: أحداث مسار التسوق مثل مشاهدة المنتج، الإضافة للسلة، بدء الطلب،
+  تعديلات السلة، التسجيل في النشرة، والطلبات المسجلة. لا تُرسل هذه الورقة
+  الاسم أو الهاتف أو العنوان.
+
+تنبيه الخصوصية
+تحتوي Checkouts على بيانات شخصية جزئية إذا كتبها العميل قبل ترك الطلب. يظهر
+تنويه بذلك في نموذج الطلب. أبقِ صلاحيات Google Sheet مقصورة على الأشخاص
+المصرح لهم، ولا تشارك رابطًا عامًا للورقة.
